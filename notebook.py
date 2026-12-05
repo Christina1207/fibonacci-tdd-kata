@@ -70,5 +70,19 @@ def _(n_input):
     return
 
 
+@app.function
+#testing fibonacci for big n
+def test_fibonacci_large_n():
+    assert fibonacci(100) == 3736710778780434371
+    assert fibonacci(500) == 2171430676560690477
+    assert fibonacci(1000) == 817770325994397771
+    assert fibonacci(5000) == 535601498209671957
+
+
+@app.cell
+def _():
+    return
+
+
 if __name__ == "__main__":
     app.run()
