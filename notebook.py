@@ -8,6 +8,15 @@ with app.setup:
     import pytest
 
 
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    # Fibonacci TDD Kata
+    Computes the $n$-th Fibonacci number $F(n)$ where $F(0)=0$, $F(1)=1$, and $F(n)=F(n-1)+F(n-2)$.
+    """)
+    return
+
+
 @app.function
 def fibonacci(n: int) -> int:
     if isinstance(n, bool) or not isinstance(n, int):
@@ -43,6 +52,21 @@ def _():
         with pytest.raises(TypeError):
             fibonacci(3.5)
 
+    return
+
+
+@app.cell
+def _():
+    #input cell
+    n_input = mo.ui.number(start=0, stop=10000, step=1, value=10, label="n")
+    n_input
+    return (n_input,)
+
+
+@app.cell
+def _(n_input):
+    # Widget display cell
+    mo.md(f"`fibonacci({n_input.value})` = **{fibonacci(n_input.value)}**")
     return
 
 
