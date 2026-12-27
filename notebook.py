@@ -17,20 +17,51 @@ def _():
     return
 
 
-@app.function
-def fibonacci(n: int) -> int:
-    if isinstance(n, bool) or not isinstance(n, int):
-        raise TypeError("n must be an integer")
-    if n < 0:
-        raise ValueError("n must be non-negative")
-    a, b = 0, 1
-    for _ in range(n):
-        a, b = b, a + b
-    return a
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    ## Performance Optimization: Fast Doubling ($O(\log n)$)
+    we refactored fibonacci func to use fast doubling so it only takes O(log n)
+    so this approach computes $f(k)$ and $f(K+1)$ recursivly by halving k at every step following this rule:
+
+    $$f(2k) = f(k)\bigl(2f(k+1) - f(k)\bigr)$$
+    $$f(2k+1) = f(k)^2 + f(k+1)^2$$
+
+    Instead of stepping one number at a time
+    """)
+    return
 
 
 @app.cell
 def _():
+    from functools import lru_cache
+
+    def fibonacci(n: int) -> int:
+        if isinstance(n, bool) or not isinstance(n, int):
+            raise TypeError("n must be an integer")
+        if n < 0:
+            raise ValueError("n must be non-negative")
+
+        @lru_cache(maxsize=None)
+        def _fib(k: int) -> int:
+            if k == 0:
+                return 0
+            if k <= 2:
+                return 1
+            half = k >> 1
+            a = _fib(half)
+            b = _fib(half + 1)
+            if k & 1:
+                return a * a + b * b
+            return a * ((b << 1) - a)
+
+        return _fib(n)
+
+    return (fibonacci,)
+
+
+@app.cell
+def _(fibonacci):
     @pytest.mark.parametrize(
             ("n", "expected"),
             [
@@ -64,19 +95,22 @@ def _():
 
 
 @app.cell
-def _(n_input):
+def _(fibonacci, n_input):
     # Widget display cell
     mo.md(f"`fibonacci({n_input.value})` = **{fibonacci(n_input.value)}**")
     return
 
 
-@app.function
-#testing fibonacci for big n
-def test_fibonacci_large_n():
-    assert fibonacci(100) == 3736710778780434371
-    assert fibonacci(500) == 2171430676560690477
-    assert fibonacci(1000) == 817770325994397771
-    assert fibonacci(5000) == 535601498209671957
+@app.cell
+def _(fibonacci):
+    #testing fibonacci for big n
+    def test_fibonacci_large_n():
+        assert fibonacci(100) == 3736710778780434371
+        assert fibonacci(500) == 2171430676560690477
+        assert fibonacci(1000) == 817770325994397771
+        assert fibonacci(5000) == 535601498209671957
+
+    return
 
 
 @app.cell

@@ -1,0 +1,133 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.24.2",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "setup",
+      "code_hash": "6f40f30abab5849aaf986862372ee9b3",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hbol",
+      "code_hash": "dff9aaf6fa2602c9192c73744ca5a782",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"fibonacci-tdd-kata\">Fibonacci TDD Kata</h1>\n<span class=\"paragraph\">Computes the <marimo-tex class=\"arithmatex\">||(n||)</marimo-tex>-th Fibonacci number <marimo-tex class=\"arithmatex\">||(F(n)||)</marimo-tex> where <marimo-tex class=\"arithmatex\">||(F(0)=0||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(F(1)=1||)</marimo-tex>, and <marimo-tex class=\"arithmatex\">||(F(n)=F(n-1)+F(n-2)||)</marimo-tex>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ectV",
+      "code_hash": "03d3b413febed4c7fff7ad369fdcf85a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"performance-optimization-fast-doubling-olog-n\">Performance Optimization: Fast Doubling (<marimo-tex class=\"arithmatex\">||(O(\\log n)||)</marimo-tex>)</h2>\n<span class=\"paragraph\">we refactored fibonacci func to use fast doubling so it only takes O(log n)\nso this approach computes <marimo-tex class=\"arithmatex\">||(f(k)||)</marimo-tex> and <marimo-tex class=\"arithmatex\">||(f(K+1)||)</marimo-tex> recursivly by halving k at every step following this rule:</span>\n<marimo-tex class=\"arithmatex\">||[f(2k) = f(k)\\bigl(2f(k+1) - f(k)\\bigr)||]</marimo-tex><marimo-tex class=\"arithmatex\">||[f(2k+1) = f(k)^2 + f(k+1)^2||]</marimo-tex><span class=\"paragraph\">Instead of stepping one number at a time.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "b1e57416243140b4775ec413fc36f141",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "dcadc48826fa8defc5ac9fdf83961324",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m                                                                  [100%]\u001b[0m\n================================== Overview ===================================\nPassed Tests:\n\u001b[1m\u001b[32m\u001b[22m\u2713\u001b[0m\u001b[0m notebook.py::test_fibonacci_valid_inputs[0-0]\n\u001b[1m\u001b[32m\u001b[22m\u2713\u001b[0m\u001b[0m notebook.py::test_fibonacci_valid_inputs[1-1]\n\u001b[1m\u001b[32m\u001b[22m\u2713\u001b[0m\u001b[0m notebook.py::test_fibonacci_valid_inputs[2-1]\n\u001b[1m\u001b[32m\u001b[22m\u2713\u001b[0m\u001b[0m notebook.py::test_fibonacci_valid_inputs[3-2]\n\u001b[1m\u001b[32m\u001b[22m\u2713\u001b[0m\u001b[0m notebook.py::test_fibonacci_valid_inputs[5-5]\n\u001b[1m\u001b[32m\u001b[22m\u2713\u001b[0m\u001b[0m notebook.py::test_fibonacci_valid_inputs[10-55]\n\u001b[1m\u001b[32m\u001b[22m\u2713\u001b[0m\u001b[0m notebook.py::test_fibonacci_invalid_inputs\n\nSummary:\nTotal: 7, Passed: 7, Failed: 0, Errors: 0, Skipped: 0\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "65ca9fde10a0582ac209714a02e3a0b5",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='bkHC-0' random-id='76b7076d-7884-8aff-4d80-7c441e4a5476'><marimo-number data-initial-value='10' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003en&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-start='0' data-stop='10000' data-step='1' data-debounce='false' data-full-width='false' data-disabled='false'></marimo-number></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "YbPD",
+      "code_hash": "1c5c655e8cc916ea9af085cf6a42da2a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><code>fibonacci(16)</code> = <strong>987</strong></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "xBtp",
+      "code_hash": "25a6a0cdb88508891d88b95c5acfc4cb",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "\u001b[31mF\u001b[0m\u001b[31m                                                                        [100%]\u001b[0m\n================================== FAILURES ===================================\n\u001b[31m\u001b[1m___________________________ test_fibonacci_large_n ____________________________\u001b[0m\n\n    def test_fibonacci_large_n():\n>       assert fibonacci(100) == 3736710778780434371\n\u001b[1m\u001b[31mE       assert 354224848179261915075 == 3736710778780434371\u001b[0m\n\u001b[1m\u001b[31mE        +  where 354224848179261915075 = fibonacci(100)\u001b[0m\n\n\u001b[1m\u001b[31mmarimo://notebook.py#cell_id=xBtp\u001b[0m:3: AssertionError\n================================== Overview ===================================\n\nSummary:\nTotal: 1, Passed: 0, Failed: 1, Errors: 0, Skipped: 0\n\u001b[36m\u001b[1m=========================== short test summary info ===========================\u001b[0m\n\u001b[31mFAILED\u001b[0m notebook.py::\u001b[1mtest_fibonacci_large_n\u001b[0m - assert 354224848179261915075 == 3736710778780434371\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "GtoC",
+      "code_hash": null,
+      "outputs": [],
+      "console": []
+    }
+  ]
+}
