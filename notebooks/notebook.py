@@ -22,7 +22,8 @@ def _():
     mo.md(r"""
     ## Performance Optimization: Fast Doubling ($O(\log n)$)
     we refactored fibonacci func to use fast doubling so it only takes O(log n)
-    so this approach computes $f(k)$ and $f(K+1)$ recursivly by halving k at every step following this rule:
+    so this approach computes $f(k)$ and $f(K+1)$ recursivly by halving k 
+    at every step following this rule:
 
     $$f(2k) = f(k)\bigl(2f(k+1) - f(k)\bigr)$$
     $$f(2k+1) = f(k)^2 + f(k+1)^2$$
@@ -63,19 +64,18 @@ def _():
 @app.cell
 def _(fibonacci):
     @pytest.mark.parametrize(
-            ("n", "expected"),
-            [
-                (0, 0),
-                (1, 1),
-                (2, 1),
-                (3, 2),
-                (5, 5),
-                (10, 55),
-            ],
-        )
+        ("n", "expected"),
+        [
+            (0, 0),
+            (1, 1),
+            (2, 1),
+            (3, 2),
+            (5, 5),
+            (10, 55),
+        ],
+    )
     def test_fibonacci_valid_inputs(n, expected):
         assert fibonacci(n) == expected
-
 
     def test_fibonacci_invalid_inputs():
         with pytest.raises(ValueError):
@@ -88,7 +88,7 @@ def _(fibonacci):
 
 @app.cell
 def _():
-    #input cell
+    # input cell
     n_input = mo.ui.number(start=0, stop=10000, step=1, value=10, label="n")
     n_input
     return (n_input,)
@@ -103,13 +103,14 @@ def _(fibonacci, n_input):
 
 @app.cell
 def _(fibonacci):
-    #testing fibonacci for big n
+    # testing fibonacci for big n
     def test_fibonacci_large_n():
         assert fibonacci(100) == 354224848179261915075
 
         assert fibonacci(200) == (280571172992510140037611932413038677189525)
 
         assert fibonacci(300) == (222232244629420445529739893461909967206666939096499764990979600)
+
     return
 
 
