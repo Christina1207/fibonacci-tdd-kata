@@ -105,11 +105,11 @@ def _(fibonacci, n_input):
 def _(fibonacci):
     #testing fibonacci for big n
     def test_fibonacci_large_n():
-        assert fibonacci(100) == 3736710778780434371
-        assert fibonacci(500) == 2171430676560690477
-        assert fibonacci(1000) == 817770325994397771
-        assert fibonacci(5000) == 535601498209671957
+        assert fibonacci(100) == 354224848179261915075
 
+        assert fibonacci(200) == (280571172992510140037611932413038677189525)
+
+        assert fibonacci(300) == (222232244629420445529739893461909967206666939096499764990979600)
     return
 
 
