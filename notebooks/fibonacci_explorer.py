@@ -1,3 +1,15 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = [
+#     "marimo",
+#     "matplotlib",
+#     "fibonacci-tdd-kata",
+# ]
+#
+# [tool.uv.sources]
+# fibonacci-tdd-kata = { path = "../dist/fibonacci_tdd_kata-0.1.0-py3-none-any.whl" }
+# ///
+
 import marimo
 
 __generated_with = "0.24.2"
